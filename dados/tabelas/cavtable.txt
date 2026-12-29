@@ -1,0 +1,15 @@
+﻿{"A1":["Registro_N","Registro_N"],
+"A2":["Caverna","Caverna"],
+"A3":["Grau_de_Re","Grau_de_Re"],
+"A4":["UF","UF"],
+"A5":["Municipio","Municipio"],
+"A6":["Localidade","Localidade"],
+"A7":["Latitude","Latitude"],
+"A8":["Longitude","Longitude"],
+"A9":["Altitude","Altitude"],
+"A10":["GPS","GPS"],
+"A11":["ErroGPS","ErroGPS"],
+"A12":["Qtd__Satel","Qtd__Satel"],
+"A13":["Litotipo","Litotipo"],
+"A14":["Desenvolvi","Desenvolvi"]
+}

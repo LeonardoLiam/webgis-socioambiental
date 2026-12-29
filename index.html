@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <title>WebGIS Socioambiental</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Painel SIG para web que analisa a proximidade de empreendimentos a áreas socioambientais sensíveis.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="app-header">
+    <a class="app-brand" href="index.html"><span class="app-brand-icone">&#9673;</span>WebGIS Socioambiental</a>
+    <h1 class="app-title">Início</h1>
+</header>
+
+<main class="home">
+    <section class="home-intro">
+        <h2>Análise espacial de empreendimentos</h2>
+        <p>
+            Sistema de informação geográfica para web que avalia as relações topológicas e a proximidade
+            de empreendimentos (rodovias, ferrovias, linhas de transmissão, dutos, usinas e projetos pontuais)
+            em relação a áreas socioambientais sensíveis, como terras indígenas, comunidades quilombolas,
+            unidades de conservação, cavernas e sítios arqueológicos.
+        </p>
+    </section>
+
+    <section class="modulos" aria-label="Módulos">
+        <a class="modulo" href="pages/riscoposicional.html">
+            <h3>Risco posicional</h3>
+            <p>Cruza o traçado do projeto (shapefile, coordenada ou endereço) com as camadas sensíveis e
+               seus buffers legais, e gera um relatório em PDF.</p>
+        </a>
+        <a class="modulo" href="pages/usodaterra.html">
+            <h3>Uso da terra</h3>
+            <p>Calcula a cobertura e o uso da terra na área do projeto em dois períodos e mostra a
+               variação em gráficos.</p>
+        </a>
+        <a class="modulo" href="pages/socioeconomica.html">
+            <h3>Socioeconômico</h3>
+            <p>Indicadores socioeconômicos por região, com estatísticas descritivas e análise de
+               autocorrelação espacial.</p>
+        </a>
+        <a class="modulo" href="pages/heatmap.html">
+            <h3>Mapa de calor</h3>
+            <p>Gera um mapa de calor a partir de um CSV com latitude e longitude ou com o código do
+               município.</p>
+        </a>
+    </section>
+
+    <p class="home-rodape">
+        Dados de fontes públicas (IBGE, FUNAI, INCRA, ICMBio, IPHAN, MMA, entre outras).
+        Veja o <code>README.md</code> para detalhes.
+    </p>
+</main>
+
+</body>
+</html>

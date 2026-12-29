@@ -1,0 +1,15 @@
+﻿{"A1":["id_bem","id_bem"],
+"A2":["identifica","identifica"],
+"A3":["co_iphan","co_iphan"],
+"A4":["no_logrado","no_logrado"],
+"A5":["nu_logrado","nu_logrado"],
+"A6":["id_naturez","id_naturez"],
+"A7":["ds_naturez","ds_naturez"],
+"A8":["codigo_iph","codigo_iph"],
+"A9":["id_classif","id_classif"],
+"A10":["ds_classif","ds_classif"],
+"A11":["id_tipo_be","id_tipo_be"],
+"A12":["ds_tipo_be","ds_tipo_be"],
+"A13":["sg_tipo_be","sg_tipo_be"],
+"A15":["dt_cadastr","dt_cadastr"]
+}

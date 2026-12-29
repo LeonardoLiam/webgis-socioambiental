@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset='utf-8' />
+        <title>Tutorial Socioeconômica</title>
+        <link rel="stylesheet" href="../../css/tutorial.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../../css/app.css">
+        
+    </head>
+    <body>
+    
+        <!-- CABECALHO -->
+<header class="app-header">
+    <a class="app-brand" href="../../index.html"><span class="app-brand-icone">&#9673;</span>WebGIS Socioambiental</a>
+    <h1 class="app-title">Tutorial · Socioeconômico</h1>
+    <nav class="app-nav"><a href="../../index.html">Início</a></nav>
+</header>
+<!-- FIM CABECALHO -->
+
+        <main id = 'socio-tut'>
+            
+            <section id = 'tutorial'>
+                
+                <h1>Tutorial módulo Socioeconômica</h1>
+                
+                <h2>Forma de georreferenciamento</h2>
+                
+                <p>Após a inicializaçao do módulo Socioeconômica, a primeira informação que o usuário precisa inserir é a geolocalização do projeto que será analisado. Há 3 opções de georreferenciamento do projeto:</p>
+                
+                <ul>
+                    <li>Arquivo Shapefile</li>
+                    <li>Coordenadas</li>
+                    <li>Endereço</li>
+                </ul>
+                
+                <p>A depender das informações geoespaciais existente do projeto, o usuário deverá escolher uma das 3 opções.</p> 
+                
+                <h2>Informação georreferenciada do projeto</h2>
+                
+                <p>Após a escolha da forma de georreferenciamento, o usuário deverá inserir a informação no sistema se a opção escolhida for inicialmente:</p>
+                
+                <ul>
+                    <li>Arquivo vetorial 
+                        <p>Ao clicar em <strong>Escolher arquivo</strong>, surgirá na tela a interface que permitirá o usuário escolher o arquivo vetorial localmente. O formato permitido é o ZIP que contenha os arquivos SHP, DBF, SHX e PRJ. Deverá ser escolhido o atributo do shapefile que será o identificador único das feições existentes no arquivo.
+                        </p>
+                    </li>
+                    
+                    <li>Coordenadas 
+                        <p>As latitude e a longitude devem ser inseridas nos seus campos correspondentes, onde o decimal é definido como ponto.</p>
+                    </li>
+                    
+                    <li>Endereço 
+                        <p>O endereço deve ser inserido selecionando a figura de uma lupa existente na interface do mapa.</p
+                    </li>
+                
+                </ul>
+                
+                <p>Se as informações do projeto não estiverem no formato compatível com o sistema, por exemplo, se as informações estiverem em GMS (Grau, minuto e segundo), estiverem em algum sistema de referência diferente de SIRGAS2000 ou WGS84, ou em um sistema de projeção, será necessário convertê-las antes do uso (os notebooks da pasta <code>preprocessamento/</code> do repositório mostram como fazer essa conversão).</p>
+                
+                <h2>Informações do projeto</h2>
+                
+                <p>No campo <strong>Região Metropolitana</strong> o usuário deve escolher a Região Metropolitana no qual o projeto está localizado. Em <strong>Indicador</strong> deve-se escolher o indicador socioeconômico a ser analisado e por último o raio do <strong>Buffer</strong> do projeto que será levado em consideração na análise.</p>
+                    
+                <p>Os indicadores disponibilizados no momento são (ATLAS DO DESENVOLVIMENTO HUMANO, 2020):</p>
+                    
+                <ul>
+                    <li>T_ENV
+                        <p>Taxa de envelhecimento: Razão entre a população de 65 anos ou mais de idade e a população total multiplicado por 100.
+                        </p>
+                    </li>
+                    
+                    <li>T_FLBAS
+                        <p>Taxa de frequência líquida ao ensino   básico REGULAR SERIADO: Razão entre o número de pessoas na faixa etária de 6 a 17 anos frequentando o ensino básico (fundamental ou médio - REGULAR SERIADO ) e a população total dessa mesma faixa etária, multiplicada por 100. As pessoas de 6 a 17 anos frequentando a pré-escola ou classe de alfabetização foram consideradas como se estivessem no 1º ano do ensino fundamental. As pessoas de 6 a 17 anos frequentando a 4ª série do ensino médio foram consideradas como já tendo concluído esse nível de ensino.
+                        </p>
+                    </li> 
+                    
+                    <li>GINI
+                        <p>Índice de Gini: Mede o grau de desigualdade existente na distribuição de indivíduos segundo a renda domiciliar per capita. Seu valor é 0 quando não há desigualdade (a renda domiciliar per capita de todos os indivíduos tem o mesmo valor) e tende a 1 à medida que a desigualdade aumenta.O universo de indivíduos é limitado àqueles que vivem em domicílios particulares permanentes.
+                        </p>
+                    </li> 
+                    
+                    <li>RDPC
+                        <p>Renda per capita média: Razão entre o somatório da renda de todos os indivíduos residentes em domicílios particulares permanentes e o número total desses indivíduos. Valores em reais de 01/agosto de 2010.
+                        </p>
+                    </li> 
+                    
+                    <li>P_AGRO
+                        <p>Percentual dos ocupados no setor agropecuário: Razão entre o número de pessoas de 18 anos ou mais de idade ocupadas no setor agropecuário e o número total de pessoas ocupadas nessa faixa etária, multiplicada por 100.
+                        </p>
+                    </li> 
+                    
+                    <li>P_COM
+                        <p>Percentual dos ocupados no setor comércio: Razão entre o número de pessoas de 18 anos ou mais de idade ocupadas no setor de comércio e o número total de pessoas ocupadas nessa faixa etária, multiplicada por 100.
+                        </p>
+                    </li> 
+                    
+                    <li>P_CONSTR
+                        <p>Percentual dos ocupados no setor de construção: Razão entre o número de pessoas de 18 anos ou mais de idade ocupadas no setor de construção e o número total de pessoas ocupadas nessa faixa etária, multiplicada por 100.   
+                        </p>
+                    </li> 
+                    
+                    <li>P_EXTR
+                        <p>Percentual dos ocupados no setor extrativo mineral: Razão entre o número de pessoas de 18 anos ou mais de idade ocupadas no setor extrativo mineral e o número total de pessoas ocupadas nessa faixa etária, multiplicada por 100.
+                        </p>
+                    </li> 
+                    
+                    <li>P_SERV
+                        <p>Percentual dos ocupados no setor serviços: Razão entre o número de pessoas de 18 anos ou mais de idade ocupadas no setor de serviços e o número total de pessoas ocupadas nessa faixa etária, multiplicada por 100.
+                        </p>
+                    </li> 
+                    
+                    <li>P_SIUP
+                        <p>Percentual dos ocupados nos setores de serviços industriais de utilidade pública: Razão entre o número de pessoas de 18 anos ou mais de idade ocupadas nos setor de serviços industriais de utilidade pública e o número total de pessoas ocupadas nessa faixa etária, multiplicada por 100. Esse setor inclui as atividades constantes das seções D e E do CNAE DOM 2.0: geração, transmissão e distribuição de eletricidade e gás; captação, tratamento e distribuição de água; esgoto e atividades relacionadas; coleta, tratamento e disposição de resíduos e recuperação de materiais; descontaminação e outros serviços de gestão de resíduos.
+                        </p>
+                        
+                    </li>
+
+                    
+                    <li>P_TRANSF
+                        <p>Percentual dos ocupados na indústria de transformação: Razão entre o número de pessoas de 18 anos ou mais de idade ocupadas na indústria de transformação e o número total de pessoas ocupadas nessa faixa etária, multiplicada por 100.
+                        </p>
+                    </li> 
+                    
+                    <li>T_AGUA
+                        <p>Percentual da população que vive em domicílios com água encanada: Razão entre a população que vive em domicílios particulares permanentes com água canalizada para um ou mais cômodos e a população total residente em domicílios particulares permanentes, multiplicada por 100. A água pode ser proveniente de rede geral, de poço, de nascente ou de reservatório abastecido por água das chuvas ou carro-pipa.                 
+                        </p>
+                    </li> 
+                    
+                    <li>T_LIXO
+                        <p>Percentual da população que vive em domicílios urbanos com serviço de coleta de lixo: Razão entre a população que vive em domicílios com coleta de lixo e a população total residente em domicílios particulares permanentes, multiplicada por 100. Estão incluídas as situações em que a coleta de lixo é realizada diretamente por empresa pública ou privada, ou o lixo é depositado em caçamba, tanque ou depósito fora do domicílio, para posterior coleta pela prestadora do serviço. São considerados apenas os domicílios particulares permanentes localizados em área urbana. 
+                        </p>
+                    </li> 
+                    
+                    <li>T_LUZ
+                        <p>Percentual da população que vive em domicílios com energia elétrica: Razão entre a população que vive em domicílios particulares permanentes com iluminação elétrica e a população total residente em domicílios particulares permanentes, multiplicada por 100. Considera-se iluminação proveniente ou não de uma rede geral, com ou sem medidor.  
+                        </p>
+                    </li> 
+                    
+                    <li>IDHM
+                        <p>Índice de Desenvolvimento Humano Municipal: Índice de Desenvolvimento Humano Municipal. Média geométrica dos índices das dimensões Renda, Educação e Longevidade, com pesos iguais.
+                        </p>
+                    </li> 
+                    
+                    
+                    
+                
+                    
+                </ul>    
+                
+                
+                <h2>Análise e obtenção do Resultado</h2>
+                
+                <p>Por fim, apos a inclusão de todas as informações fundamentais, o usuário deve solicitar o processamento indo no botão <strong>Análise</strong>.</p>
+                
+                <p>Como produto final, após clicar no botão <strong>Gerar Resultado</strong>, será disponibilizado no controlador de camadas a camada tematizada com os valores do indicador escolhido. Será disponibilizada também o Mapa de espalhamento de Moran e o Lisa Map do indicador.</p>
+                    
+                <p>O mapa de espalhamento de Moran e a maneira de geoespacializar o diagrama de espalhamento de Moran, onde se elabora um mapa tematico com as classes representando os quadrantes do diagrama (CAMARA et al., 2004). As classes sao: <b>HH</b> (High-High) que representa clusters de areas que possuem igualmente aos seus vizinhos valores acima da média do atributo. <b>LL</b> (Low-Low) que representa clusters de areas que possuem igualmente aos seus vizinhos valores abaixo da média do atributo e classes de transições (interpretadas como outliers), como <b>LH</b> (Low-High) onde representam areas com valor de atributo abaixo da média, entretanto são cercadas de vizinhos com valores acima e <b>HL</b> que representam áreas com valor de atributo acima da média e vizinhos com valores abaixo. A classe <b>ns</b> representa as áreas que não possuem significância estatística de dependência espacial (abaixo de 95 %), ou seja, a autocorrelação espacial não é significante. </p>    
+                    
+                <p>
+                    Segundo Anselin (1994), um indicador local de associaçãp espacial (LISA) permite a identificação de padrões de associação espacial significativo. Deve-se tambem avaliar a significância estatística sobre os valores dos índices locais. Em cada área, calcula-se o índice local de moran e em sequencia permuta-se de forma aleatória as demais áreas até a obtenção de um valor para qual se determina os parâmetros de significância (CAMARA et al., 2004). Esses valores podem ser visualizados em uma mapa usualmente denominado LISA map. As áreas do mapa são classificados em cinco diferentes níveis de significancia (ANSELIN, 1994): Sem significância; significância de 0,05 (95% de significância); 0,01 de significância (99% de significância); 0,001 de significância (99,9% de significância). A Análise que se pode obter com o LISA Map e a observação de áreas que estão mais correlacionadas no espaço, ou seja, são dependentes espaciais, e ainda obter o nível de
+                    credibilidade que isso ocorre (MARQUES et al., 2010)
+                    
+                    
+                </p>
+                    
+                <p>Como resultado também será disponibilizado um relatório com índices estatístico do indicador e das UDHs existentes no entorno do projeto definido pelo <i>buffer</i>.</p>
+                        
+                          
+                
+                <h2>Visualização no mapa</h2>
+                
+                <p>Após o processamento o usuário poderá visualizar interativamente a relação topológica entre o projeto e as camadas de interesse. A navegação é bem intuitiva e possui ferramentas de visualização em tela cheia, ferramenta de medição de distância, controlador da escala de visualização e de camada.</p>
+                
+            
+                    
+                    
+            </section>
+                
+        </main>        
+
+    
+    
+    
+    </body>
+</html>

@@ -1,0 +1,159 @@
+menu{
+    width: 30%;
+    height:625px;
+    float:left;
+    border: 1px solid var(--cor-borda);
+    margin-top:0px;
+    padding: 0px;
+    background: white;
+    
+}
+
+.mapaleaf{
+    width: 70%;
+    height:625px;
+    float:right;
+    border: 1px solid var(--cor-borda);
+
+}
+
+#dadosproj{
+    width: 100%;
+    margin: 10px auto;
+    padding: 0px;
+}
+
+fieldset{
+    width: 90%;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px; 
+    margin-top: 10px;
+    margin-left:5%;
+    margin-right:5%;
+    padding: 5px;
+    background-color: var(--cor-fundo);
+}
+
+input{
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-superficie);
+}
+
+input:focus{
+    background: white;
+}
+
+input:hover{
+    background: white;
+}
+
+fieldset .legenda{
+    color: var(--cor-destaque-escura);
+    font-size: 15px;
+    font-family: sans-serif;
+    text-align: center;
+    
+}
+
+fieldset label{
+    display: inline-block;
+    font-size: 14px;
+    color: var(--cor-destaque-escura);
+}
+
+#shape, #coord, #end, #csvlatlong, #csvmun{
+    display: inline-block;
+    width: 5%;
+}
+
+#lat, #long, #ID_KEY{
+    width: 80%;
+    display: inline-block;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.op, .coord, .shape, .end, .csvmun, .csvlatlong{
+    display:none;
+}
+
+
+#fileinput, #btnLoad{
+    margin-bottom: 10px;
+}
+
+#projeto{
+    width:69%;
+}
+
+#tipoproj{
+    width: 81%;
+    color: var(--cor-destaque-escura);
+}
+
+#analise{
+    margin-bottom: 10px;
+}
+
+#analise, #gerarresultado{
+    width: 100%;
+}
+
+#buff{
+    width: 70%;
+    text-align: right;
+    
+}
+
+#rm, #ind{
+    color: var(--cor-destaque-escura);
+    
+}
+
+#rm{
+    width:60%;
+}
+
+#ind{
+    width:80%;
+}
+
+.fileinputcsv{
+    width: 63%;
+    
+    float:left;
+}
+
+#separador{
+    width: 35%;
+    color: var(--cor-destaque-escura);
+    float:right;
+}
+
+#Latitude{
+    width:50%;
+    color: var(--cor-destaque-escura);
+    float:left;
+}
+
+#Longitude{
+    width:50%;
+    color: var(--cor-destaque-escura);
+    float:right;  
+}
+
+#ID, #Peso{
+    color: var(--cor-destaque-escura);
+}
+
+.display {
+	display: block;
+	position: fixed;
+	left: 0px;
+	top: 0px;
+	width: 100%;
+	height: 100%;
+	z-index: 9999;
+	background: url(../assets/img/loading.gif) center no-repeat #fff;
+}
+

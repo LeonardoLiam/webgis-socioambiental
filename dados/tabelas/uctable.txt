@@ -1,0 +1,13 @@
+﻿{"A1":["Nome","Nome"],
+"A2":["ID_WCMC2","ID_WCMC2"],
+"A3":["Categoria","Categoria"],
+"A4":["Grupo","Grupo"],
+"A5":["Esfera","Esfera"],
+"A6":["Ano de criação","Ano de criação"],
+"A7":["GID7","GID7"],
+"A8":["Qualidade","Qualidade"],
+"A9":["Ato Legal","Ato Legal"],
+"A10":["DT_ULTIM10","DT_ULTIM10"],
+"A11":["Código","Código"],
+"A12":["NOME_ORG12","NOME_ORG12"]
+}

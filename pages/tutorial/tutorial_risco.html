@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset='utf-8' />
+        <title>Tutorial Risco Posicional</title>
+        <link rel="stylesheet" href="../../css/tutorial.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../../css/app.css">
+        
+    </head>
+    <body>
+    
+        <!-- CABECALHO -->
+<header class="app-header">
+    <a class="app-brand" href="../../index.html"><span class="app-brand-icone">&#9673;</span>WebGIS Socioambiental</a>
+    <h1 class="app-title">Tutorial · Risco posicional</h1>
+    <nav class="app-nav"><a href="../../index.html">Início</a></nav>
+</header>
+<!-- FIM CABECALHO -->
+
+        <main id = 'risco-tut'>
+            
+            <section id = 'tutorial'>
+                
+                <h1>Tutorial módulo Risco Posicional</h1>
+                
+                <h2>Forma de georreferenciamento</h2>
+                
+                <p>Após a inicializaçao do módulo de Risco posicional, a primeira informação que o usuário precisa inserir é a geolocalização do projeto que será analisado. Há 3 opções de georreferenciamento do projeto:</p>
+                
+                <ul>
+                    <li>Arquivo Shapefile</li>
+                    <li>Coordenadas</li>
+                    <li>Endereço</li>
+                </ul>
+                
+                <p>A depender das informações geoespaciais existente do projeto, o usuário deverá escolher uma das 3 opções.</p> 
+                
+                <h2>Informação georreferenciada do projeto</h2>
+                
+                <p>Após a escolha da forma de georreferenciamento, o usuário deverá inserir a informação no sistema se a opção escolhida for inicialmente:</p>
+                
+                <ul>
+                    <li>Arquivo vetorial 
+                        <p>Ao clicar em <strong>Escolher arquivo</strong>, surgirá na tela a interface que permitirá o usuário escolher o arquivo vetorial localmente. O formato permitido é o ZIP que contenha os arquivos SHP, DBF, SHX e PRJ. Deverá ser escolhido o atributo do shapefile que será o identificador único das feições existentes no arquivo.
+                        </p>
+                    </li>
+                    
+                    <li>Coordenadas 
+                        <p>As latitude e a longitude devem ser inseridas nos seus campos correspondentes, onde o decimal é definido como ponto.</p>
+                    </li>
+                    
+                    <li>Endereço 
+                        <p>O endereço deve ser inserido selecionando a figura de uma lupa existente na interface do mapa.</p
+                    </li>
+                
+                </ul>
+                
+                <p>Se as informações do projeto não estiverem no formato compatível com o sistema, por exemplo, se as informações estiverem em GMS (Grau, minuto e segundo), estiverem em algum sistema de referência diferente de SIRGAS2000 ou WGS84, ou em um sistema de projeção, será necessário convertê-las antes do uso (os notebooks da pasta <code>preprocessamento/</code> do repositório mostram como fazer essa conversão).</p>
+                
+                <h2>Informações do projeto</h2>
+                
+                <p>Posteriormente no campo <strong>Nome do projeto</strong>, o usuário deverá informar o nome do projeto que está analisando. Esta informação servirá como insumo na criação do relatório. Após a inserção do nome do projeto, deverá ser optada a tipologia do projeto a ser analisado. O usuário poderá optar pelas opções de Rodovia, Ferrovia, Linha de transmissão, projetos Pontuais, Dutos e PCH ou UHE. A depender da escolha da tipologia, os <i>Buffers</i> das camadas de Terra Indígena e Área Quilombola possuirão raios diferentes. A tabela abaixo traz os valores para cada tipologia, segundo a  <a href="http://www.lex.com.br/legis_26632223_portaria_interministerial_n_60_de_24_de_marco_de_2015.aspx" target="_blank" >Portaria Interministerial Número 60, de 24 de Março de 2015</a>.</p>
+                
+                <img alt="Valores do raio dos buffers de TI e Qui, segundo a Portaria Interministeria N60" src="../../assets/img/relatorio/tabela-buffers-portaria.png" id = 'portariabuff'>
+                
+                <p>Após a escolha, será realizado o carregamento da base vetorial correspondente à tipologia escolhida.</p>
+                
+                <h2>Análise e obtenção do Resultado</h2>
+                
+                <p>Por fim, apos a inclusão de todas as informações fundamentais, o usuário deve solicitar o processamento indo no botão <strong>Análise</strong>. Ao solicitado, o processamento é realizado, onde será
+                verificado a relação topológica entre o projeto e os elementos de cada camada. Terminado o processamento, o usuário poderá obter o resultado indo em <strong>Gerar Resultado</strong>.
+                </p>
+                <p>Como produto final, será disponibilizado ao usuário um relatório contendo o resultado da análise espacial realizada. Será disponibilizada também no controlador de camadas as camadas de Unidade de Conservação (MMA), Terra Indígena e Quilombola existente em um raio de 20 km do projeto.</p>
+                
+                <h2>Visualização no mapa</h2>
+                
+                <p>Após o processamento o usuário poderá visualizar interativamente a relação topológica entre o projeto e as camadas de interesse. A navegação é bem intuitiva e possui ferramentas de visualização em tela cheia, ferramenta de medição de distância, controlador da escala de visualização e de camada. Além disso, o usuário ao passar o <i>mouse</i> sobre uma camada, poderá obter informações e ao clicar sobre uma determinada feição, poderá visualizar todos os atributos existentes em uma tabela.</p>
+                
+            
+                    
+                    
+            </section>
+                
+        </main>        
+
+    
+    
+    
+    </body>
+</html>

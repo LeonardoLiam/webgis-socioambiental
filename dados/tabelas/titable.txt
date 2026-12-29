@@ -1,0 +1,16 @@
+﻿{"A1":["gid","gid"],
+"A2":["terrai_cod","terrai_cod"],
+"A3":["terrai_nom","terrai_nom"],
+"A4":["etnia_nome","etnia_nome"],
+"A5":["municipio_","municipio_"],
+"A6":["uf_sigla","uf_sigla"],
+"A7":["superficie","superficie"],
+"A8":["fase_ti","fase_ti"],
+"A9":["modalidade","modalidade"],
+"A10":["reestudo_t","reestudo_t"],
+"A11":["cr","cr"],
+"A12":["faixa_fron","faixa_fron"],
+"A13":["undadm_cod","undadm_cod"],
+"A14":["undadm_nom","undadm_nom"],
+"A15":["undadm_sig","undadm_sig"]
+}

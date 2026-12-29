@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8' />
+	<title>Socioeconômico</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://api.mapbox.com/mapbox-gl-js/v1.3.0/mapbox-gl.css' rel='stylesheet' />
+	<script src='https://api.mapbox.com/mapbox-gl-js/v1.3.0/mapbox-gl.js'></script>
+	
+	<!-- TURF -->
+	<script src='https://npmcdn.com/@turf/turf/turf.min.js'></script>
+	
+	<!-- D3.JS v4 -->
+	<script src="https://d3js.org/d3.v3.min.js" charset="utf-8"></script>
+	<script src="https://d3js.org/d3-array.v2.min.js"></script>
+	
+	<!-- JQUERY -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js" type="text/javascript"></script>
+	
+	<!-- LEAFLET -->
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.5.1/dist/leaflet.css"
+	integrity="sha512-xwE/Az9zrjBIphAcBb3F6JVqxf46+CDLwfLMHloNu6KEQCAWi6HcDUbeOfBIptF7tcCzusKFjFw2yuvEpDL9wQ=="
+	crossorigin=""/>
+	<link rel="stylesheet" type="text/css" href="../vendor/L.Control.ZoomBar/src/L.Control.ZoomBar.css"/>
+	 <script src="https://unpkg.com/leaflet@1.5.1/dist/leaflet.js"
+	integrity="sha512-GffPMF3RvMeYyc1LWMHtK8EbPv0iNZ8/oTtHPx9/cc2ILxQ+u905qIwdpULaqDkyBKgOaB57QTMg7ztg8Jm2Og=="
+	crossorigin=""></script>
+	<script type="text/javascript" src="../vendor/L.Control.ZoomBar/src/L.Control.ZoomBar.js"></script>
+	
+	<!-- POLYLINE MEASURE -->
+	<link rel="stylesheet" href="https://ppete2.github.io/Leaflet.PolylineMeasure/Leaflet.PolylineMeasure.css" />
+	<script src="https://ppete2.github.io/Leaflet.PolylineMeasure/Leaflet.PolylineMeasure.js"></script>
+	<script src="../vendor/leaflet.shapefile/leaflet.shpfile.js"></script>
+	<script src="../vendor/leaflet.shapefile/shp.js"></script>
+	<link rel="stylesheet" href="../css/button.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../css/app.css">
+	<link rel="stylesheet" href="../vendor/styled-layer-control/styledLayerControl.css" />
+	<script src="../vendor/styled-layer-control/styledLayerControl.js"></script>
+	
+	<!-- MarkerCluster Plugin -->
+	<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.3.0/MarkerCluster.css" />
+	<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.3.0/MarkerCluster.Default.css" />
+	<script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.3.0/leaflet.markercluster.js'></script>
+	
+	<!-- EasyButton Plugin (compatibility for tagFilterButton) -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.css">
+	<script src="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.js"></script>
+
+	<!-- tagFilterButton Plugin -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-tag-filter-button@0.0.4/src/leaflet-tag-filter-button.css">
+	<script src="https://cdn.jsdelivr.net/npm/leaflet-tag-filter-button@0.0.4/src/leaflet-tag-filter-button.js"></script>
+	
+	<!-- PDF -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.4.1/jspdf.debug.js" integrity="sha384-THVO/sM0mFD9h7dfSndI6TS0PgAGavwKvB5hAxRRvc0o9cPLohB0wb/PTA7LdUHs" crossorigin="anonymous"></script>
+	
+	<script src="https://cdn.rawgit.com/bjornharrtell/jsts/gh-pages/1.6.0/jsts.min.js"></script>
+	<script src="../vendor/jsPDF-AutoTable/dist/jspdf.plugin.autotable.min.js"></script>
+	
+	<!-- SEARCH -->
+		<link rel="stylesheet" href="../vendor/leaflet-search/dist/leaflet-search.src.css" />
+		<script src="../vendor/leaflet-search/dist/leaflet-search.src.js"></script>
+	
+	<!-- Print -->
+	<script src="../vendor/leaflet.browser.print/dist/leaflet.browser.print.min.js"></script>
+	
+	<!-- Filesaver -->
+	<script src="../vendor/FileSaver.js/dist/FileSaver.js"></script>
+	
+    <!-- pace -->
+    
+	<!-- Full Screen -->
+        <script src='https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/Leaflet.fullscreen.min.js'></script>
+        <link href='https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css' rel='stylesheet' />
+	
+        <link rel="stylesheet" href="../css/interface.css">
+		
+	<!-- martinez -->
+		<script src="https://unpkg.com/martinez-polygon-clipping@0.7.0/dist/martinez.min.js"></script>	
+	
+	<style>
+		html, body {
+			height: 100%;
+			margin: 0;
+		}
+		#map {
+			width: 100%;
+			height: 100%;
+		}.info { padding: 6px 8px; font: 14px/16px Arial, Helvetica, sans-serif; background: white; background: rgba(255,255,255,0.8); box-shadow: 0 0 15px rgba(0,0,0,0.2); border-radius: 5px; } .info h4 { margin: 0 0 5px; color: #777; }
+        .legend { text-align: left; line-height: 18px; color: #555; } .legend i { width: 18px; height: 18px; float: left; margin-right: 8px; opacity: 0.7; }
+	
+
+        body {
+          overflow-y: auto;
+        }
+
+        body * {
+          -webkit-touch-callout: none;
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+        }
+
+        .map {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          width: 100%;
+        }
+
+        .modal {
+            display:    none;
+            position:   fixed;
+            z-index:    1000;
+            top:        0;
+            left:       0;
+            height:     100%;
+            width:      100%;
+            background: rgba( 255, 255, 255, .8 ) 
+                        url('http://i.stack.imgur.com/FhHRx.gif') 
+                        50% 50% 
+                        no-repeat;
+        }
+
+
+        body.loading .modal {
+            overflow: hidden;   
+        }
+
+        body.loading .modal {
+            display: block;
+        }
+
+        .centerImage
+        {
+         text-align:center;
+         display:block;
+        }
+
+    </style>
+
+</head>
+    
+<body>
+
+
+
+
+    <!-- CABECALHO -->
+<header class="app-header">
+    <a class="app-brand" href="../index.html"><span class="app-brand-icone">&#9673;</span>WebGIS Socioambiental</a>
+    <h1 class="app-title">Socioeconômico</h1>
+    <nav class="app-nav"><a href="../index.html">Início</a><a href="tutorial/tutorial_socio.html" target="_blank">Como usar?</a></nav>
+</header>
+<!-- FIM CABECALHO -->
+    <div id = 'loading'  class="display" ></div>
+	
+    <menu class="menu">    
+        
+         <form action="#" id = 'dadosproj'>
+        
+            <fieldset>
+                
+                <legend class = 'legenda'>Forma de georreferenciamento</legend>
+                
+                <label for = 'shape'>Arquivo Vetorial (Shapefile)</label>
+                <input type="radio" id="shape" name="classe" value = "shape" >
+                <label for = 'coord'>Coordenada</label>
+                <input type="radio" id="coord" name="classe" value = "coord">
+                <label for = 'end'>Endereço</label>
+                <input type="radio" id="end" name="classe" value = "end">
+        
+            </fieldset>
+        
+            <fieldset class='coord op'>
+                
+                <legend class='legenda'>Informação georreferenciada do projeto</legend>
+                
+                <label for='lat'>Latitude:</label>
+                <input type="text" id="lat" name='lat' placeholder = "-/+yy.yyyyyy" >
+                <label for='long'>Longitude:</label>
+                <input type="text" id="long" name='long' placeholder = "-xx.xxxxxx">
+                <input type='button' id='btnLoadcoord' value='Carregar'  class='btn btn-default btn-sm active btn-primary' onclick='loadFile()'>
+                
+            </fieldset>
+        
+            <fieldset class='shape op'>
+                
+                <legend class='legenda'>Informação georreferenciada do projeto</legend>
+                
+                <input type='file'  id='fileinput' name='fileinput' class='btn btn-default btn-sm active btn-primary'>
+                <input type='button' id='btnLoad' name='btnLoad' class='btn btn-default btn-sm active btn-primary' value='Carregar' onclick='loadFile()'>
+                <label for='ID_KEY'>Atributo ID: </label>
+                <select id="ID_KEY" name='ID_KEY'></select>
+            
+            
+            </fieldset>
+            
+            <fieldset class = 'end op'>
+            
+                <legend class='legenda'> Informação georreferenciada do projeto </legend>
+                
+                <label>Insira o endereço na <strong>lupa</strong> presente no mapa</label>
+            
+            </fieldset>
+            
+            <fieldset class='coord shape end'>
+                
+                <legend class='legenda'>Informações do projeto</legend>
+                
+				
+                <label for = 'buff'>Buffer (em km): </label>
+                <input type="number" id="buff" name = 'buff'>
+				
+				
+                <label for = 'rm'>Região Metropolitana: </label>
+                
+                <select id="rm" name = 'rm'>
+                    <option value="" selected disabled hidden>Região Metropolitana</option>
+                    <option value="RM Baixada Santista">RM Baixada Santista</option>
+                    <option value="RM Belém">RM Belém</option>
+                    <option value="RM Belo Horizonte">RM BH</option>
+                    <option value="RM Campinas">RM Campinas</option>
+                    <option value="RM Curitiba">RM Curitiba</option>
+					<option value="RM DF">RM DF</option>
+					<option value="RM Floripa">RM Floripa</option>
+					<option value="RM Fortaleza">RM Fortaleza</option>
+                    <option value="RM Maceió">RM Maceió</option>
+                    <option value="RM Manaus">RM Manaus</option>
+                    <option value="RM Natal">RM Natal</option>
+                    <option value="RM Pretrolina_Juazeiro">RM Pretrolina_Juazeiro</option>
+                    <option value="RM POA">RM Porto Alegre</option>
+                    <option value="RM Recife">RM Recife</option>
+                    <option value="RM Rio de Janeiro">RM Rio de Janeiro</option>
+                    <option value="RM Salvador">RM Salvador</option>
+                    <option value="RM São Luís">RM São Luís</option>
+                    <option value="RM São Paulo">RM São Paulo</option>
+                    <option value="RM Teresina_Timon">RM Teresina</option>
+                    <option value="RM Vitória">RM Vitória</option>
+                </select>
+
+                <label for = 'ind'>Indicador: </label>
+                
+                <select id="ind" name = 'ind'>
+                    <option value="" selected disabled hidden>Indicador</option>
+                    <option value="DENSIDADE">Densidade</option>
+                    <option value="ESPVIDA">ESPVIDA</option>
+                    <option value="GINI">GINI</option>
+                    <option value="IDHM">IDHM</option>
+                    <option value="P_AGRO">P_AGRO</option>
+                    <option value="P_COM">P_COM</option>
+                    <option value="P_CONSTR">P_CONSTR</option>
+                    <option value="P_EXTR">P_EXTR</option>
+                    <option value="P_SERV">P_SERV</option>
+                    <option value="P_SIUP">P_SIUP</option>
+                    <option value="P_TRANSF">P_TRANSF</option>
+                    <option value="RDPC">RDPC</option>
+                    <option value="T_AGUA">T_AGUA</option>
+                    <option value="T_ENV">T_ENV</option>
+                    <option value="T_FLBAS">T_FLBAS</option>
+                    <option value="T_LIXO">T_LIXO</option>
+                    <option value="T_LUZ">T_LUZ</option>
+                </select>
+            
+            </fieldset>
+            
+            <fieldset class='coord shape end'>
+                
+                <legend class='legenda'>Processamento</legend>
+            
+                <input type ='button' id = 'analise' class='btn btn-default btn-sm active btn-primary' value = 'Análise' onclick = "Analise()">
+                
+                <input type ='button' id = 'gerarresultado' class='btn btn-default btn-sm active btn-primary' value = 'Gerar Resultado' onclick = "gerarrelatorio()">
+            
+            </fieldset>
+        
+        </form>
+        <!--
+        <div id='todos'>
+            <section class='caixinha'>
+                <p class="titulo-menu">Forma de georreferenciamento</p>
+                <ul id='tipodeentrada'>
+                    <li> <input type="radio" id="classe1" name="classe" value = "shape" ><label for="shape">Arquivo Vetorial (Shapefile)</label></li>
+                    <li>  <input type="radio" id="classe2" name="classe" value = "coord"><label for="shape">Coordenadas </label></li>
+                    <li><input type="radio" id="classe3" name="classe" value = "end"><label for="end">Endereco</label></li>
+
+                </ul>    
+            </section>    
+        
+            <section>
+
+                    <div class='coord op caixinha' >
+                        <section class='caixinha2'>
+                            <p class='titulosecundario'>Lat: </p>
+                                <input type="text" id="lat" placeholder = "-/+yy.yyyyyy" >
+                            <p class='titulosecundario'>Long: </p>
+                                <input type="text" id="long" placeholder = "-xx.xxxxxx">
+                            <input type='button' id='btnLoadcoord' value='Carregar'  class='btn btn-default btn-sm active btn-primary' onclick='loadFile()'>
+                        </section>    
+                        
+                    </div> 
+
+
+                    <div class='shape op caixinha' >
+
+                        <section class='caixinha2'>
+                            <input type='file'  id='fileinput' class='btn btn-default btn-sm active btn-primary'>
+                            <input type='button' id='btnLoad' class='btn btn-default btn-sm active btn-primary' value='Carregar' onclick='loadFile()'>
+                            <p class='titulosecundario'>Atributo ID: </p>
+                            <select id="ID_KEY"></select>
+                        </section>
+ 
+
+                    </div> 
+
+                    <div class='end op caixinha'>
+                        
+                        <section class='caixinha2'>
+                            <p class='titulosecundario'>Insira o endereço na <strong>lupa</strong> presente no mapa</p>
+                        </section>
+                         
+                        
+                    </div>
+                    
+                    <div class='coord shape end caixinha'>
+                        <section class = 'caixinha2'>
+                                <p class='titulosecundario'>RM: </p>
+                                <select id="rm">
+                                    <option value="" selected disabled hidden>Região Metropolitana</option>
+                                    <option value="RM Maceió">RM Maceió</option>
+                                    <option value="RM Belo Horizonte">RM BH</option>
+                                    <option value="RM Belém">RM Belém</option>
+                                    <option value="RM Baixada Santista">RM Baixada Santista</option>
+                                    <option value="RM Salvador">RM Salvador</option>
+                                    <option value="RM São Luís">RM São Luís</option>
+                                    <option value="RM Sorocaba">RM Sorocaba</option>
+                                    <option value="RM Teresina">RM Teresina</option>
+                                    <option value="Rm Vitória">RM Vitória</option>
+                                    <option value="RM Rio de Janeiro">RM Rio de Janeiro</option>
+                                    <option value="RM São Paulo">RM São Paulo</option>
+                                    <option value="RM Campinas">RM Campinas</option>
+                                    <option value="RM Curitiba">RM Curitiba</option>
+                                </select>
+
+                                <p class='titulosecundario'>Indicador: </p>
+                                <select id="ind">
+                                    <option value="" selected disabled hidden>Indicador</option>
+                                    <option value="DENSIDADE">Densidade</option>
+                                    <option value="RDPC">RDPC</option>
+                                    <option value="IDHM">IDHM</option>
+                                    <option value="ESPVIDA">ESPVIDA</option>
+                                    <option value="T_AGUA">T_AGUA</option>
+                                </select>
+                            
+                                <p class='titulosecundario'>Buffer: </p>
+                                <input type="text" id="buff">
+                            
+                        </section>   
+
+                        <section class='caixinha2'>
+                            <input type ='button' id = 'analise' class='btn btn-default btn-sm active btn-primary' value = 'Análise' onclick = "Analise()">
+                             <input type ='button' id = 'gerarresultado' class='btn btn-default btn-sm active btn-primary gerarresultadocoord' value = 'Gerar Resultado' onclick = "gerarrelatorio()">
+                         </section>    
+
+                        
+                </div>
+                
+        </div>    
+        -->
+    </menu>
+        
+    <main class="mapaleaf">    
+        <div id="map"></div>
+    </main>    
+            
+    <script src="../js/mapaSocio.js"></script>
+
+    <script src="../js/socioeconomica.js"></script>
+            
+    <script>
+        $('input[type="radio"]').click(function() {
+            var inputValue = $(this).attr("value");
+            var opcao = $("." + inputValue);
+            $(".op").not(opcao).hide();
+            $(opcao).show();
+        });        
+    </script>        
+
+</body>
+</html>
+
+

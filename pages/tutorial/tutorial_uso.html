@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset='utf-8' />
+        <title>Tutorial Uso da terra</title>
+        <link rel="stylesheet" href="../../css/tutorial.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../../css/app.css">
+        
+    </head>
+    <body>
+    
+        <!-- CABECALHO -->
+<header class="app-header">
+    <a class="app-brand" href="../../index.html"><span class="app-brand-icone">&#9673;</span>WebGIS Socioambiental</a>
+    <h1 class="app-title">Tutorial · Uso da terra</h1>
+    <nav class="app-nav"><a href="../../index.html">Início</a></nav>
+</header>
+<!-- FIM CABECALHO -->
+
+        <main id = 'usodaterra-tut'>
+            
+            <section id = 'tutorial'>
+                
+                <h1>Tutorial módulo Uso da terra</h1>
+                
+                <h2>Forma de georreferenciamento</h2>
+                
+                <p>Após a inicializaçao do módulo de Uso da terra, a primeira informação que o usuário precisa inserir é a geolocalização do projeto que será analisado. Há 3 opções de georreferenciamento do projeto:</p>
+                
+                <ul>
+                    <li>Arquivo Shapefile</li>
+                    <li>Coordenadas</li>
+                    <li>Endereço</li>
+                </ul>
+                
+                <p>A depender das informações geoespaciais existente do projeto, o usuário deverá escolher uma das 3 opções.</p> 
+                
+                <h2>Informação georreferenciada do projeto</h2>
+                
+                <p>Após a escolha da forma de georreferenciamento, o usuário deverá inserir a informação no sistema se a opção escolhida for inicialmente:</p>
+                
+                <ul>
+                    <li>Arquivo vetorial 
+                        <p>Ao clicar em <strong>Escolher arquivo</strong>, surgirá na tela a interface que permitirá o usuário escolher o arquivo vetorial localmente. O formato permitido é o ZIP que contenha os arquivos SHP, DBF, SHX e PRJ. Deverá ser escolhido o atributo do shapefile que será o identificador único das feições existentes no arquivo.
+                        </p>
+                    </li>
+                    
+                    <li>Coordenadas 
+                        <p>As latitude e a longitude devem ser inseridas nos seus campos correspondentes, onde o decimal é definido como ponto.</p>
+                    </li>
+                    
+                    <li>Endereço 
+                        <p>O endereço deve ser inserido selecionando a figura de uma lupa existente na interface do mapa.</p
+                    </li>
+                
+                </ul>
+                
+                <p>Se as informações do projeto não estiverem no formato compatível com o sistema, por exemplo, se as informações estiverem em GMS (Grau, minuto e segundo), estiverem em algum sistema de referência diferente de SIRGAS2000 ou WGS84, ou em um sistema de projeção, será necessário convertê-las antes do uso (os notebooks da pasta <code>preprocessamento/</code> do repositório mostram como fazer essa conversão).</p>
+                
+                <h2>Informações para o processamento</h2>
+                
+                <p>No campo <strong>Buffer (em km)</strong> o usuário deve inserir o raio do buffer do projeto que será feioto o mapeamento do uso da terra.</p>
+                
+                
+                <h2>Análise e obtenção do Resultado</h2>
+                
+                <p>Por fim, apos a inclusão de todas as informações fundamentais, o usuário deve solicitar o processamento indo no botão <strong>Análise</strong>.
+                
+                <p>Como produto final, será disponibilizado no controlador de camadas o mapa de uso da terra do ano de 2000 e 2018 no entorno do projeto. Dashboards comparativo entre os dois anos distintos podem ser visualizados indo em <strong>Gerar Resultado</strong>.</p>
+                    
+                <p>Os dados de uso da terra foram obtidos no portal do IBGE. Cada classe do uso da terra possui uma descrição (IBGE, 2020)</p>
+                    
+                <ul>
+                    
+                    <li>Área Artificial
+                        <p>Áreas onde predominam superfícies antrópicas não-agrícolas.
+                        São aquelas estruturadas por edificações e sistema viário, nas
+                        quais estão incluídas as metrópoles, cidades, vilas, as aldeias
+                        indígenas e comunidades quilombolas, áreas ocupadas por
+                        complexos industriais e comerciais e edificações que podem, em
+                        alguns casos, estar situadas em áreas peri-urbanas. Também
+                        pertencem a essa classe as áreas onde ocorrem a exploração ou
+                        extração de substâncias minerais, por meio de lavra ou garimpo.
+                        
+                        </p>
+                    
+                    </li>
+                    
+                     <li>Área Agrícola
+                        <p>
+                            Área caracterizada por lavouras temporárias, semi-perenes e
+                            permanentes, irrigadas ou não, sendo a terra utilizada para a
+                            produção de alimentos, fibras, combustíveis e outras matériasprimas. Segue os parâmetros adotados nas pesquisas agrícolas do
+                            IBGE e inclui todas as áreas cultivadas, inclusive as que estão em pousio ou localizadas em terrenos alagáveis. Pode ser representada por zonas agrícolas heterogêneas ou extensas áreas de plantations. Inclui os tanques de aquicultura.
+                            
+                        </p>
+                    
+                    </li>
+                    
+                     <li>Pastagem com Manejo
+                        <p>
+                            Áreas destinadas ao pastoreio do gado e outros animais, com
+                            vegetação herbácea cultivada (braquiária, azevém, etc) ou
+                            vegetação campestre (natural), ambas apresentando
+                            interferências antrópicas de alta intensidade. Estas interferências
+                            podem incluir o plantio; a limpeza da terra (destocamento e
+                            despedramento); eliminação de ervas daninhas de forma
+                            mecânica ou química (aplicação de herbicidas); gradagem;
+                            calagem; adubação; entre outras que descaracterizem a
+                            cobertura natural.
+                        </p>
+                    
+                    </li>
+                    
+                     <li>Mosaico de Ocupações em Área Florestal
+                        <p>
+                            Área caracterizada por ocupação mista de área agrícola,
+                            pastagem e/ou silvicultura associada ou não a remanescentes
+                            florestais, na qual não é possível uma individualização de seus
+                            componentes. Inclui também áreas com perturbações naturais e
+                            antrópicas, mecânicas ou não mecânicas, que dificultem a
+                            caracterização da área.
+                        </p>
+                    
+                    </li>
+                    
+                     <li>Silvicultura
+                        <p>
+                            Área caracterizada por plantios florestais de espécies exóticas ou
+                            nativas como monoculturas. Segue os parâmetros adotados nas
+                            pesquisas de extração vegetal e silvicultura do IBGE.
+                        </p>
+                    
+                    </li>
+                    
+                     <li>Vegetação Florestal
+                        <p>
+                            Área ocupada por florestas. Consideram-se florestais as
+                            formações arbóreas com porte superior a 5 metros de altura,
+                            incluindo-se aí as áreas de Floresta Ombrófila Densa, de Floresta
+                            Ombrófila Aberta, de Floresta Estacional, além da Floresta
+                            Ombrófila Mista. Inclui outras feições em razão de seu porte
+                            superior a 5 m de altura, como a Savana Florestada,
+                            Campinarana Florestada, Savana-Estépica Florestada, os
+                            Manguezais e os Buritizais, conforme o Manual Técnico de Uso
+                            da Terra (IBGE, 2013).
+                        </p>
+                    
+                    </li>
+                    
+                     <li>Área Úmida
+                        <p>
+                            Área caracterizada por vegetação natural herbácea ou arbustiva
+                            (cobertura de 10% ou mais), permanentemente ou
+                            periodicamente inundada por água doce ou salobra. Inclui os
+                            terrenos de charcos, pântanos, campos úmidos, estuários, entre
+                            outros. O período de inundação deve ser de no mínimo 2 meses
+                            por ano. Pode ocorrer vegetação arbustiva ou arbórea, desde que
+                            estas ocupem área inferior a 10% do total.
+                        
+                        </p>
+                    
+                    </li>
+                    
+                     <li>Vegetação Campestre
+                        <p>
+                            Área caracterizada por formações campestres. Entende-se como
+                            campestres as diferentes categorias de vegetação
+                            fisionomicamente bem diversas da florestal, ou seja, aquelas que
+                            se caracterizam por um estrato predominantemente arbustivo,
+                            esparsamente distribuído sobre um estrato gramíneo-lenhoso.
+                            Incluem-se nessa categoria as Savanas, Estepes, SavanasEstépicas, Formações Pioneiras e Refúgios Ecológicos.
+                            Encontram-se disseminadas por diferentes regiões
+                            fitogeográficas, compreendendo diferentes tipologias primárias:
+                            estepes planaltinas, campos rupestres das serras costeiras e
+                            campos hidroarenosos litorâneos (restinga), conforme o Manual
+                            Técnico de Uso da Terra (IBGE, 2013). Essas áreas podem estar
+                            sujeitas a pastoreio e a outras interferências antrópicas de baixa
+                            intensidade como as áreas de pastagens não manejadas do Rio
+                            Grande do Sul e do Pantanal.
+                            
+                        </p>
+                    
+                    </li>
+                    
+                     <li>Mosaico de Ocupações em Área Campestre
+                        <p>
+                            Área caracterizada por ocupação mista de área agrícola,
+                            pastagem e/ou silvicultura associada ou não a remanescentes
+                            campestres, na qual não é possível uma individualização de seus
+                            componentes. Inclui também áreas com perturbações naturais e
+                            antrópicas, mecânicas ou não mecânicas, que dificultem a
+                            caracterização da área.
+                        </p>
+                    
+                    </li>
+                    
+                    <li>Corpo d'água Continental
+                        <p>
+                            Inclui todas as águas interiores, como rios, riachos, canais e
+                            outros corpos d’água lineares. Também engloba corpos d’água
+                            naturalmente fechados (lagos naturais) e reservatórios artificiais
+                            (represamentos artificiais de água construídos para irrigação,
+                            controle de enchentes, fornecimento de água e geração de
+                            energia elétrica). Não inclui os tanques de aquicultura.
+                        </p>
+                    
+                    </li>
+                    
+                     <li>Corpo d'água Costeiro
+                        <p>
+                            Inclui as águas inseridas nas 12 milhas náuticas, conforme Lei nº
+                            8.617, de 4 de janeiro de 1993
+                        </p>
+                    
+                    </li>
+                    
+                     <li>Área Descoberta
+                        <p>
+                            Esta categoria engloba locais sem vegetação, como os
+                            afloramentos rochosos, penhascos, recifes e terrenos com
+                            processos de erosão ativos. Também inclui as praias e dunas,
+                            litorâneas e interiores, e acúmulo de cascalho ao longo dos rios.
+                        
+                        </p>
+                    
+                    </li>
+                    
+                    
+                    
+                    
+                
+                    
+                
+                    
+                </ul>    
+                    
+                    
+                
+                <h2>Visualização no mapa</h2>
+                
+                <p>Após o processamento o usuário poderá visualizar interativamente a relação topológica entre o projeto e as camadas de interesse. A navegação é bem intuitiva e possui ferramentas de visualização em tela cheia, ferramenta de medição de distância, controlador da escala de visualização e de camada.</p>
+                
+            
+                    
+                    
+            </section>
+                
+        </main>        
+
+    
+    
+    
+    </body>
+</html>

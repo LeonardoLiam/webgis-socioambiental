@@ -1,0 +1,302 @@
+
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+  
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nvd3/1.8.6/nv.d3.css">
+</head>
+  
+<body>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.2/d3.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/nvd3/1.8.6/nv.d3.js"></script>	
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../css/app.css">
+	
+	<!-- Tabulator -->
+	
+	<link href="https://unpkg.com/tabulator-tables@4.8.2/dist/css/tabulator.min.css" rel="stylesheet">
+	<script type="text/javascript" src="https://unpkg.com/tabulator-tables@4.8.2/dist/js/tabulator.min.js"></script>
+	
+	
+</body>
+
+
+
+<style>
+
+body {
+  background-color: #eeeeee;
+}
+.usodaterra {
+    height: 600px;
+}
+
+.usodaterra2 {
+    height: 500px;
+	width: 800px;
+	margin-right:auto;
+	margin-left:auto;
+}
+
+h3 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	color: var(--cor-destaque-escura);
+	text-align: center;
+    display: block;
+}
+    
+          
+
+
+</style>
+<!-- CABECALHO -->
+<header class="app-header">
+    <a class="app-brand" href="../index.html"><span class="app-brand-icone">&#9673;</span>WebGIS Socioambiental</a>
+    <h1 class="app-title">Resultado</h1>
+    <nav class="app-nav"><button type="button" class="app-link" onclick="window.alert('Sistema de informação geográfica para web que avalia as relações topológicas e a proximidade de empreendimentos em relação a áreas socioambientais sensíveis.')">Sobre a ferramenta</button></nav>
+</header>
+<!-- FIM CABECALHO -->
+
+
+
+
+
+
+
+
+<script>
+
+var ut2018 = window.opener.class_list_2018;
+var ut2000 = window.opener.class_list_2000;
+    
+console.log(ut2018)
+console.log(ut2000)
+    
+var keys = Object.keys(ut2018);
+console.log(keys)
+    
+for (var key of keys){
+    var data2018 = ut2018[key]
+    var data2000 = ut2000[key]
+    
+    console.log(key.replace(/\s/g,''))
+	
+    //var nomeidx = "usodaterra" + key.toString().replace(/\s/g,'')
+    //var nomeidy = "usodaterra2" + key.toString().replace(/\s/g,'')
+   
+   var nomeidx = 'projeto'
+   var nomeidy = 'projeto2'
+   
+    
+    document.write("<div><h3>Gráficos - uso da terra (Fonte: IBGE) - Projeto: " + key.toString() + "</h3></div>");
+    
+    document.write("<div id=" + nomeidx + " class='with-3d-shadow with-transitions usodaterra'><svg></svg></div>");
+    
+    document.write("<div id=" + nomeidy + " class='with-3d-shadow with-transitions usodaterra2'><svg></svg></div>");
+    
+    document.write("<div style = 'margin-right: auto;' id=table1" + key.replace(/\s/g,'') + "></div>");
+    
+    document.write("<div style = 'margin-right: auto;' id=table2" + key.replace(/\s/g,'') + "></div>");
+    
+    console.log(nomeidx)
+    console.log(nomeidy)
+    
+    plotandoUT(nomeidx, nomeidy, key.replace(/\s/g,''))
+    
+}    
+    
+
+//console.log(data2018)
+//console.log(data2000)
+
+
+
+
+function plotandoUT(nomeidx, nomeidy, chave){
+    var classes = ["Área Artificial", "Área Agrícola", "Pastagem com Manejo", "Mosaico de Ocupações em Área Florestal", "Vegetação Florestal", "Mosaico de Ocupações em Área Campestre","Corpo d'água Continental"]
+
+    var data = [{"key": "2018", "color": "#2f6f9f", "values": data2018}, {"key":"2000", "color": "#e08a3c", "values": data2000}]
+
+    var total2018 = 0;
+    var total2000 = 0;
+
+    //Criar tabelas
+    function tabulate(data, columns, x3, table, lado, legenda) {
+        var table = d3.select(table).append("table")
+                .attr("style", "margin-left: "+ x3 +"px")
+                .style("border-collapse", "collapse")
+                .style("border", "2px black solid"), 
+            thead = table.append("thead"),
+            tbody = table.append("tbody");
+
+         var caption = table.append("caption").text(legenda)
+
+        // append the header row
+        thead.append("tr")
+            .selectAll("th")
+            .data(columns)
+            .enter()
+            .append("th")
+            .text(function(column) { return column; })
+             .style("border", "1px black solid")
+            .style("padding", "5px")
+            .style("background-color", "lightgray")
+            .style("font-weight", "bold")
+            .style("text-transform", "uppercase");
+
+        // create a row for each object in the data
+        var rows = tbody.selectAll("tr")
+            .data(data)
+            .enter()
+            .append("tr")
+
+        // create a cell in each row for each column
+        var cells = rows.selectAll("td")
+            .data(function(row) {
+                return columns.map(function(column) {
+                    return {column: column, value: row[column]};
+                });
+            })
+            .enter()
+            .append("td") 
+            .attr("style", "font-family: Arial")
+            .style("border", "1px black solid")
+            .style("padding", "5px")
+            .html(function(d) { return d.value; })	
+
+        return table;
+    }
+
+    //Criar multibar chart
+    nv.addGraph(function () {
+        var chart = nv.models.multiBarChart().x(function (d) {
+                return d.Classe; 
+            })
+            .y(function (d) {
+                return d['Área']; 
+            })
+            .margin({ 
+                top: 45,
+                right: 50,
+                bottom: 220,
+                left: 85
+            })
+            .showControls(false) 
+            .stacked(false)
+
+
+
+        chart.xAxis
+            .axisLabel('Classes de uso da terra')
+			.rotateLabels(-45); 
+
+        chart.yAxis
+            .axisLabel('Área (km²)')
+            .tickFormat(d3.format('5f')); 
+
+        d3.select('#' + nomeidx +  ' svg') 
+            .datum(data) 
+            .transition().duration(500) 
+            .call(chart); 
+
+        nv.utils.windowResize(chart.update); 
+
+        return;
+    });
+
+    //criar stacked bar
+
+    var data2 = [	{"key": "Área Artificial", "color": "#FF0000", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Área Agrícola", "color": "#FFFF00", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Pastagem com Manejo", "color": "#FF8C00", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Mosaico de Ocupações em Área Florestal", "color": "#8FBC8F", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Silvicultura", "color": "#006400", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Vegetação Florestal", "color": "#00FF00", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Área Úmida", "color": "#836FFF", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Vegetação Campestre", "color": "#F5DEB3", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Mosaico de Ocupações em Área Campestre", "color": "#BC8F8F", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Corpo dágua Continental", "color": "#00BFFF", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Corpo dágua Costeiro", "color": "#0000FF", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]},
+                    {"key": "Área Descoberta", "color": "#FF1493", "values": [{"ano": "2018", "value": 0}, {"ano": "2000", "value": 0}]}
+                ]
+
+
+    for (var i of data2018) { 
+        total2018 = i['Área'] + total2018;
+    }
+
+    for (var i of data2000) { 
+        total2000 = i['Área'] + total2000;
+    }
+	
+	console.log(total2018)
+	console.log(total2000)
+	
+    for (var i in data2018) { 
+        data2018[i]['Área (%)'] = parseFloat(((data2018[i]['Área']/total2018.toFixed(2))*100).toFixed(2))
+        data2018[i]['Área (km²)'] = parseFloat(data2018[i]['Área']).toFixed(2)
+
+        for (i2 in data2){
+            if (data2[i2]['key'] === data2018[i]['Classe']){
+                data2[i2]['values'][0]['value'] = data2018[i]['Área (%)']
+                break
+            }
+        }
+    }
+
+    for (var i in data2000) { 
+        data2000[i]['Área (%)'] = parseFloat(((data2000[i]['Área']/total2000.toFixed(2))*100).toFixed(2))
+        data2000[i]['Área (km²)'] = parseFloat(data2000[i]['Área']).toFixed(2)
+
+        for (i2 in data2){
+            if (data2[i2]['key'] === data2000[i]['Classe']){
+                data2[i2]['values'][1]['value'] = data2000[i]['Área (%)']
+                break
+            }
+        }
+    }
+
+    //stacked multibar
+    nv.addGraph(function () {
+        var chart = nv.models.multiBarChart().x(function (d) {
+                return d.ano; 
+            })
+            .y(function (d) { 
+                return d.value; 
+            }).margin({ 
+                top: 30,
+                right: 20,
+                bottom: 50,
+                left: 85
+            })
+
+            .showControls(false) // Turn of switchable control
+            .stacked(true); // Force stacked mode.
+
+        chart.width(600)
+        chart.legend.margin({top:100, right: 0, left: 500, bottom:20})   
+
+        chart.xAxis
+            .axisLabel('Ano'); // add label to the horizontal axis
+
+        chart.yAxis
+            .axisLabel('Área (%)')
+            .tickFormat(d3.format('2f')); // Round the yAxis values
+
+        d3.select('#' + nomeidy + ' svg') // Select the html element by ID
+            .datum(data2) // Pass in the data
+            .transition().duration(500) // Set transition speed
+            .call(chart); // Call & Render chart
+
+        nv.utils.windowResize(chart.update); // Intitiate listener for window resize so the chart responds and changes width.
+
+        return;
+    });
+	
+
+    //var tabela2018 = tabulate(data2018, ["Classe", "Área (km²)", 'Área (%)'], '500', '#table1' + chave, 'left', 'Uso da terra - 2018 (Fonte: IBGE)');
+    //var tabela2000 = tabulate(data2000, ["Classe", "Área (km²)", 'Área (%)'], '500', '#table2' + chave, 'right', 'Uso da terra - 2000 (Fonte: IBGE)');
+}
+</script>
